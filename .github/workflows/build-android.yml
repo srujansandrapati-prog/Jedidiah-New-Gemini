@@ -1,0 +1,63 @@
+name: Build Jedidiah Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run automated unit tests
+        run: npm test
+
+      - name: Vendor offline libraries & prepare web bundle
+        run: |
+          npm run vendor
+          npm run prepare:web
+
+      - name: Initialize Capacitor Android project
+        run: npx cap add android || true
+
+      - name: Write optional google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "Wrote android/app/google-services.json from secret."
+          else
+            echo "GOOGLE_SERVICES_JSON secret not set; building offline-first APK."
+          fi
+
+      - name: Sync Capacitor plugins & web assets
+        run: npx cap sync android
+
+      - name: Inject Native Strict Alarm Stack
+        run: node native/setup-native-alarm.js
+
+      - name: Assemble Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload Jedidiah APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jedidiah-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

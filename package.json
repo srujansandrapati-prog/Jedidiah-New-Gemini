@@ -1,0 +1,32 @@
+{
+  "name": "jedidiah",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jedidiah - Offline-first Daily Companion, Diary & Competitive Exam Studio",
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "vendor": "node scripts/vendor-fetch.js",
+    "prepare:web": "node scripts/prepare-web.js",
+    "build:web": "npm test && npm run vendor && npm run prepare:web",
+    "android:sync": "npm run vendor && npm run prepare:web && npx cap sync android && node native/setup-native-alarm.js"
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@huggingface/transformers": "^3.3.3",
+    "chart.js": "^4.4.7",
+    "esbuild": "^0.24.2",
+    "firebase": "^11.1.0",
+    "jszip": "^3.10.1",
+    "mathjax": "^3.2.2",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

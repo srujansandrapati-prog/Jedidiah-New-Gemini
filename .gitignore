@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+www/
+android/
+ios/
+.DS_Store
+*.log

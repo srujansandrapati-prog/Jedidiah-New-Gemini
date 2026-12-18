@@ -1,0 +1,19 @@
+{
+  "name": "Jedidiah",
+  "short_name": "Jedidiah",
+  "description": "Offline-first Daily Companion, Diary & Mock Exam Studio",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E3A8A",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
